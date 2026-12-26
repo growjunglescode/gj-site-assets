@@ -286,3 +286,35 @@
   }, {rootMargin: '100% 0px 100% 0px'});
   shots.forEach(function(s){ so.observe(s); });
 })();
+
+
+// When a report is shown inside growjungles.com, year links change the site URL
+// so each report keeps its own address: /AnnualImpactReports and /AnnualImpactReportYYYY.
+(function(){
+  if(!document.documentElement.classList.contains('embedded')) return;
+  function siteUrl(file){
+    if(file === 'index.html') return 'https://growjungles.com/AnnualImpactReports';
+    var m = /^(20(?:19|2[0-6]))\.html$/.exec(file || '');
+    return m ? 'https://growjungles.com/AnnualImpactReport' + m[1] : null;
+  }
+  function goTop(url){
+    try { window.top.location.href = url; } catch(e) { location.href = url; }
+  }
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a || a.target === '_top' || a.target === '_blank') return;
+    var url = siteUrl(a.getAttribute('href'));
+    if(!url) return;
+    e.preventDefault();
+    goTop(url);
+  });
+  var sel = document.querySelector('.ysel select');
+  if(sel) sel.addEventListener('change', function(e){
+    var v = sel.value;
+    var url = siteUrl(v === 'index' ? 'index.html' : v + '.html');
+    if(!url) return;
+    e.stopImmediatePropagation();
+    goTop(url);
+  }, true);
+})();
