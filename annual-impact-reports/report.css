@@ -396,6 +396,6 @@ html.embedded .site-back:hover{background:rgba(244,239,228,.14)}
 }
 .wh-more{margin-top:16px}
 
-.mshot[data-shot="shot-rural-home-2024"]{background-image:url('assets/rural-home-2024.webp')}
-.layer[style*="assets/rural-home-2024.webp"]{background-image:url('assets/rural-home-2024-m.webp') !important}
-@media (max-width:720px){.mshot[data-shot="shot-rural-home-2024"]{background-image:url('assets/rural-home-2024-m.webp')}}
+.mshot[data-shot="shot-sewing-2024"]{background-image:url('assets/sewing-2024.webp');background-position:42% center}
+.layer[style*="assets/sewing-2024.webp"]{background-image:url('assets/sewing-2024-m.webp') !important}
+@media (max-width:720px){.mshot[data-shot="shot-sewing-2024"]{background-image:url('assets/sewing-2024-m.webp')}}
