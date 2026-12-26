@@ -121,7 +121,7 @@
         var inline = document.createElement('video');
         inline.muted = true; inline.loop = true; inline.playsInline = true; inline.setAttribute('playsinline','');
         inline.setAttribute('aria-hidden','true');
-        inline.poster = src.poster; inline.src = src.getAttribute('src');
+        inline.poster = src.poster; inline.preload = 'none'; var clip = src.getAttribute('src') || src.dataset.src; if(clip) inline.src = clip;
         sh.appendChild(inline);
       }
     });
