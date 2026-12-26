@@ -388,3 +388,10 @@ html.embedded .site-back:hover{background:rgba(244,239,228,.14)}
 .wp-try:hover{background:#b6e0b0;transform:translateY(-1px)}
 .wp-try:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .wp-try span{font-size:17px}
+
+
+/* Keep photo captions clear of the site's floating Donate button on phones. */
+@media (max-width:720px){
+  html.embedded .panel .cap{padding-right:118px}
+}
+.wh-more{margin-top:16px}
