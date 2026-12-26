@@ -381,3 +381,10 @@ html.embedded .site-back:hover{background:rgba(244,239,228,.14)}
 @media (max-width:350px){
  html.embedded .ysel span{display:none}
 }
+
+/* Wild Patterns "Try app for free" link in the 2026 report */
+.wp-try-wrap{margin:18px 0 2px}
+.wp-try{display:inline-flex;align-items:center;gap:10px;background:var(--leaf);color:var(--deep);text-decoration:none;font-weight:600;font-size:15.5px;line-height:1.2;padding:12px 20px;border-radius:999px;border:1px solid var(--leaf);box-shadow:0 6px 18px rgba(0,0,0,.28);transition:background .2s,transform .2s}
+.wp-try:hover{background:#b6e0b0;transform:translateY(-1px)}
+.wp-try:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.wp-try span{font-size:17px}
